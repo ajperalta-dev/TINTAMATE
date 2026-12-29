@@ -7,3 +7,4 @@
 - Actualizar este archivo y crear un commit por bloque.
 ## Estado
 1. Marca e íconos listos.
+2. Biblioteca y EPUB en src/books.ts, main.tsx y Reader.tsx. Foliate extrae texto, la posición cuenta caracteres.
