@@ -5,7 +5,7 @@ import {EPUB} from 'foliate-js/epub.js'
 import {unzipSync,strFromU8} from 'fflate'
 
 export type Chapter={title:string,pos:number}
-export type Book={id:string,title:string,author:string,file:Blob,cover?:Blob,text:string,toc:Chapter[],format:string,pos:number,progress:number,last:number,groups:string[]}
+export type Book={notes?:import("./Notes").Note[],id:string,title:string,author:string,file:Blob,cover?:Blob,text:string,toc:Chapter[],format:string,pos:number,progress:number,last:number,groups:string[]}
 export const db=openDB('tintamate',1,{upgrade(d){d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('meta')}})
 export async function all():Promise<Book[]>{return (await db).getAll('books')}
 export async function save(b:Book){await (await db).put('books',b)}

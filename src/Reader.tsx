@@ -1,5 +1,6 @@
 import {useState,useLayoutEffect,useRef,useEffect} from 'react'
 import {ArrowLeft,ChevronLeft,ChevronRight,List,Search,Maximize,Settings2} from 'lucide-react'
+import {Notes,highlighted} from './Notes'
 import type {Book} from './books'
 import {Modal} from './ui'
 import './reader.css'
@@ -57,13 +58,14 @@ function TextReader({book,update,close}:Props){
  <header><button aria-label="Volver a la biblioteca" onClick={close}><ArrowLeft/></button><span className="truncate mr-auto">{book.title}</span>
  <button aria-label="Índice" onClick={()=>show('Índice')}><List/></button>
  <button aria-label="Buscar" onClick={()=>show('Buscar')}><Search/></button>
+ <Notes book={book} pos={pos} end={end} go={go} save={notes=>update({...book,notes})} show={show} panel={panel}/>
  <button aria-label="Preferencias" onClick={()=>show('Preferencias')}><Settings2/></button>
  {document.fullscreenEnabled&&<button aria-label="Pantalla completa" onClick={()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}><Maximize/></button>}</header>
  <div className="stage" style={{marginInline:prefs.Márgenes+'%',fontSize:prefs.Tamaño,lineHeight:prefs.Interlineado}} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>55&&!getSelection()?.toString()){e.preventDefault();move(dx<0)}}}>
- <div className="page" ref={area}>{text.slice(pos,end)}</div><div className="page measure" ref={measure} aria-hidden/>
+ <div className="page" ref={area}>{highlighted(book,pos,end)}</div><div className="page measure" ref={measure} aria-hidden/>
  </div>
  <footer><button aria-label="Página anterior" onClick={()=>move(false)}><ChevronLeft/></button><span>{progress}% · {Math.ceil((text.length-end)/1200)} min restantes</span><button aria-label="Página siguiente" onClick={()=>move(true)}><ChevronRight/></button></footer>
- {panel&&<Modal title={panel} close={()=>show('')}>
+ {panel&&panel!=='Notas y subrayados'&&<Modal title={panel} close={()=>show('')}>
  {panel==='Índice'&&toc.map(c=><button key={c.pos} onClick={()=>go(c.pos)}>{c.title}</button>)}
  {panel==='Buscar'&&<><input autoFocus placeholder="Buscar en el libro" value={q} onChange={e=>query(e.target.value)}/>{hits.map(n=><button key={n} onClick={()=>go(n)}>{text.slice(n,n+80)}…</button>)}{q&&!hits.length&&'Sin resultados'}</>}
  {panel==='Preferencias'&&<><div className="flex flex-wrap gap-2">{Object.entries(themes).map(([theme,[backgroundColor,color]])=><button key={theme} className="p-2 rounded border" style={{backgroundColor,color}} onClick={()=>set({...prefs,theme:theme as keyof typeof themes})}>{theme}</button>)}</div>

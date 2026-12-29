@@ -10,3 +10,4 @@
 .reader footer{font-size:14px}
 .reader:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
 @media(max-width:600px){.reader header{gap:2px}.reader header svg{width:20px}}
+mark{color:inherit;background:#bd944b42;text-decoration:underline;text-decoration-color:#ba8748;text-underline-offset:3px}.reader dialog header{padding:0}.reader dialog .primary{color:white}

@@ -36,7 +36,7 @@ function App(){
  const b={...chosen,groups:chosen.groups.includes(g)?chosen.groups.filter(x=>x!==g):[...chosen.groups,g.trim()]}
  choose(b);update(b)
  }
- if(active)return <Reader book={active} update={update} close={()=>open(undefined)}/>
+ if(active)return <Reader book={books.find(b=>b.id===active.id)||active} update={update} close={()=>open(undefined)}/>
  return <div className="shell" onDragOver={e=>{e.preventDefault();hover(true)}} onDragLeave={e=>{if(!e.relatedTarget)hover(false)}} onDrop={e=>{e.preventDefault();hover(false);add(e.dataTransfer.files)}}>
  {drag&&<div className="drop">Soltá tus libros acá</div>}
  <aside className={menu?'shown':''}>
