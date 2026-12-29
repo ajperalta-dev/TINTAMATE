@@ -2,4 +2,7 @@ node_modules
 dist
 sources
 *.log
+public/cmaps
+public/wasm
+public/standard_fonts
 test-results

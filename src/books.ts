@@ -1,3 +1,5 @@
+import {pdfInfo} from './pdf'
+import {txt} from './txt'
 import {openDB} from 'idb'
 import {EPUB} from 'foliate-js/epub.js'
 import {unzipSync,strFromU8} from 'fflate'
@@ -38,8 +40,8 @@ async function epub(file:Blob){
 }
 export async function parse(file:Blob,name:string,id:string=crypto.randomUUID()):Promise<Book>{
  const format=name.split('.').pop()!.toUpperCase()
- if(format!=='EPUB')throw Error('Formato no compatible')
- const b=await epub(file)
+ if(!['EPUB','TXT','PDF'].includes(format))throw Error('Formato no compatible')
+ const b=format==='TXT'?await txt(file):format==='PDF'?await pdfInfo(file):await epub(file)
  return {...b,title:b.title||name.replace(/\.\w+$/,''),author:b.author||'Autor desconocido',file,id,format,pos:0,progress:0,last:0,groups:[]}
 }
 export async function init(){

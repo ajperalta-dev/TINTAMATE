@@ -3,10 +3,12 @@ import {ArrowLeft,ChevronLeft,ChevronRight,List,Search,Maximize,Settings2} from 
 import type {Book} from './books'
 import {Modal} from './ui'
 import './reader.css'
-const themes={Papel:['#F4F1E8','#2B2B2B'],Sepia:['#EFE3CC','#4A3B2A'],Gris:['#DAD8D2','#2F2F2D'],Noche:['#1E1D1A','#CFC8B8']}
+import {themes} from './themes'
+import {Pdf} from './pdf'
 const defaults={theme:'Papel' as keyof typeof themes,Tamaño:21,Interlineado:1.65,Márgenes:8,Brillo:100,Calidez:0}
-type Props={book:Book,update:(b:Book)=>Promise<void>,close:()=>void}
-export default function Reader({book,update,close}:Props){
+export type Props={book:Book,update:(b:Book)=>Promise<void>,close:()=>void}
+export default function Reader(props:Props){return props.book.format==="PDF"?<Pdf {...props}/>:<TextReader {...props}/>}
+function TextReader({book,update,close}:Props){
  const [prefs,set]=useState<typeof defaults>(()=>JSON.parse(localStorage.prefs||'null')||defaults)
  const [pos,jump]=useState(book.pos),[end,limit]=useState(book.pos),[panel,show]=useState(''),[q,query]=useState('')
  const area=useRef<HTMLDivElement>(null),measure=useRef<HTMLDivElement>(null),touch=useRef(0),history=useRef<number[]>([])
