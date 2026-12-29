@@ -5,9 +5,9 @@ import {EPUB} from 'foliate-js/epub.js'
 import {unzipSync,strFromU8} from 'fflate'
 
 export type Chapter={title:string,pos:number}
-export type Book={notes?:import("./Notes").Note[],id:string,title:string,author:string,file:Blob,cover?:Blob,text:string,toc:Chapter[],format:string,pos:number,progress:number,last:number,groups:string[]}
+export type Book={added?:number,notes?:import("./Notes").Note[],id:string,title:string,author:string,file:Blob,cover?:Blob,text:string,toc:Chapter[],format:string,pos:number,progress:number,last:number,groups:string[]}
 export const db=openDB('tintamate',1,{upgrade(d){d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('meta')}})
-export async function all():Promise<Book[]>{return (await db).getAll('books')}
+export async function all():Promise<Book[]>{return (await (await db).getAll('books') as Book[]).sort((a,b)=>(b.added||0)-(a.added||0))}
 export async function save(b:Book){await (await db).put('books',b)}
 const label=(v:unknown):string=>typeof v==='string'?v:v&&typeof v==='object'?label('name' in v?v.name:Object.values(v)[0]):''
 async function epub(file:Blob){
@@ -42,7 +42,7 @@ export async function parse(file:Blob,name:string,id:string=crypto.randomUUID())
  const format=name.split('.').pop()!.toUpperCase()
  if(!['EPUB','TXT','PDF'].includes(format))throw Error('Formato no compatible')
  const b=format==='TXT'?await txt(file):format==='PDF'?await pdfInfo(file):await epub(file)
- return {...b,title:b.title||name.replace(/\.\w+$/,''),author:b.author||'Autor desconocido',file,id,format,pos:0,progress:0,last:0,groups:[]}
+ return {...b,title:b.title||name.replace(/\.\w+$/,''),author:b.author||'Autor desconocido',file,id,format,added:id.startsWith("demo")?0:Date.now(),pos:0,progress:0,last:0,groups:[]}
 }
 export async function init(){
  const d=await db

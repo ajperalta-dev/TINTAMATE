@@ -3,13 +3,15 @@ import {createRoot} from 'react-dom/client'
 import {Library,Clock3,Folder,Settings,HardDrive,Search,Plus,BookOpen,LayoutGrid,List,EllipsisVertical,ArrowDownWideNarrow,Menu,X,Trash2,FolderPlus,CloudDownload} from 'lucide-react'
 import {type Book,init,save,db,parse,all} from './books'
 import {Modal,Cover} from './ui'
+import Backup from './Backup'
 import Reader from './Reader'
 import './style.css'
 
 const tabs=['Biblioteca','Recientes','Colecciones']
 function App(){
- const [books,set]=useState<Book[]>([]),[active,open]=useState<Book>(),[tab,go]=useState(0),[query,search]=useState(''),[list,toggle]=useState(false),[sort,order]=useState('Agregados'),[menu,show]=useState(false),[modal,popup]=useState(''),[chosen,choose]=useState<Book>(),[group,filter]=useState(''),[used,space]=useState(0),[busy,status]=useState(''),[drag,hover]=useState(false)
+ const [books,set]=useState<Book[]>([]),[active,open]=useState<Book>(),[tab,go]=useState(0),[query,search]=useState(''),[list,toggle]=useState(localStorage.list==='true'),[sort,order]=useState('Agregados'),[menu,show]=useState(false),[modal,popup]=useState(''),[chosen,choose]=useState<Book>(),[group,filter]=useState(''),[used,space]=useState(0),[busy,status]=useState(''),[drag,hover]=useState(false)
  const input=useRef<HTMLInputElement>(null)
+ useEffect(()=>{localStorage.list=String(list)},[list])
  useEffect(()=>{init().then(set).catch(e=>alert(String(e)));navigator.storage?.persist?.().catch(()=>{})},[])
  useEffect(()=>{navigator.storage?.estimate?.().then(x=>space(x.usage||0))},[books])
  const recent=books.filter(b=>b.last).sort((a,b)=>b.last-a.last)
@@ -74,7 +76,8 @@ function App(){
  {groups.map(g=><label key={g}><input type="checkbox" checked={chosen.groups.includes(g)} onChange={()=>groupBook(g)}/> {g}</label>)}
  <form className="flex gap-2" onSubmit={e=>{e.preventDefault();groupBook(String(new FormData(e.currentTarget).get('group')));e.currentTarget.reset()}}><input name="group" required placeholder="Nueva colección" aria-label="Nueva colección"/><button className="primary">Crear</button></form>
  <button onClick={async()=>{if(confirm('¿Eliminar «'+chosen.title+'» y sus notas?')){await (await db).delete('books',chosen.id);set(await all());filter('');close()}}}><Trash2/>Eliminar libro</button></>}
- {modal==='Ajustes'&&<p>Los libros se guardan en este dispositivo. Abrí un libro para ajustar el tema y la lectura.</p>}
+ {modal==='Copia de seguridad'&&<Backup books={books} set={set}/>}
+ {modal==='Ajustes'&&<><p>Los libros se guardan en este dispositivo. Abrí un libro para ajustar el tema y la lectura.</p><label>Vista de biblioteca<select className="outlineBtn mt-2" value={list?'Lista':'Grilla'} onChange={e=>toggle(e.target.value==='Lista')}><option>Grilla</option><option>Lista</option></select></label><button className="outlineBtn" onClick={async()=>alert(await navigator.storage?.persist?.()?'Almacenamiento persistente activo.':'El navegador no habilitó la persistencia. Guardá una copia de seguridad.')}>Solicitar almacenamiento persistente</button></>}
  </Modal>}
  </div>
 }

@@ -10,3 +10,4 @@
 2. Biblioteca y EPUB en src/books.ts, main.tsx y Reader.tsx. Foliate extrae texto, la posición cuenta caracteres.
 3. src/pdf.tsx usa PDF.js, Vite copia recursos locales. src/txt.ts admite UTF-8 y Windows-1252.
 4. Notes.tsx guarda notas, subrayados y marcadores en cada libro.
+5. Backup.tsx exporta ZIP v1 y restaura en una transacción tras confirmar.
