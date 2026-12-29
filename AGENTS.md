@@ -11,3 +11,9 @@
 3. src/pdf.tsx usa PDF.js, Vite copia recursos locales. src/txt.ts admite UTF-8 y Windows-1252.
 4. Notes.tsx guarda notas, subrayados y marcadores en cada libro.
 5. Backup.tsx exporta ZIP v1 y restaura en una transacción tras confirmar.
+6. Versión compilada y probada en Edge de escritorio con npm test.
+- cache.mjs genera dist/sw.js para la raíz del sitio. Usar HTTPS o localhost.
+- scripts/test.mjs usa perfil temporal, desconexión simulada y ancho móvil.
+- Índice EPUB derivado de encabezados. Sin maquetación fija ni imágenes interiores.
+- Pendiente verificación en iOS/Android físicos e instalación desde el sistema.
+- README.md documenta ejecución, alcance y fuentes de los cinco clásicos.
