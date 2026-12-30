@@ -29,3 +29,14 @@ imágenes interiores ni estilos originales. Para conservar la composición, usá
 - [Doña Perfecta](https://www.gutenberg.org/ebooks/15725)
 - [Fortunata y Jacinta](https://www.gutenberg.org/ebooks/17013)
 - [Los cuatro jinetes del Apocalipsis](https://www.gutenberg.org/ebooks/24536)
+
+## Colección Yoga
+
+Incluye dos ediciones históricas en inglés, con portadas propias.
+Se incorporan una sola vez a las bibliotecas existentes y pueden eliminarse.
+
+- [Yoga Sutras de Patañjali](https://www.gutenberg.org/ebooks/2526), interpretación de Charles Johnston, 1912.
+- [Bhagavad Gita](https://www.gutenberg.org/ebooks/2388), traducción de Edwin Arnold, 1885.
+
+Para incorporar Autobiografía de un yogui, agregá tu archivo EPUB, PDF o TXT
+con el botón Agregar libro y asignalo a la colección Yoga desde su menú.

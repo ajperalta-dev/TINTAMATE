@@ -17,3 +17,7 @@
 - Índice EPUB derivado de encabezados. Sin maquetación fija ni imágenes interiores.
 - Pendiente verificación en iOS/Android físicos e instalación desde el sistema.
 - README.md documenta ejecución, alcance y fuentes de los cinco clásicos.
+- Colección Yoga con dos EPUB históricos en inglés y portadas propias.
+- init migra yoga-v1 de manera atómica sin reemplazar libros existentes.
+- Compilación y npm test verificados con la colección Yoga.
+- Autobiografía de un yogui pendiente del archivo autorizado del usuario.

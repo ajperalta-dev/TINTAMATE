@@ -78,5 +78,25 @@ export async function init() {
     await tx.objectStore('meta').put(true, 'ready')
     await tx.done
   }
+  if (!(await d.get('meta', 'yoga-v1'))) {
+    const titles = [
+      ['yoga-sutras', 'Yoga Sutras · English', 'Patañjali · Charles Johnston (1912)'],
+      ['bhagavad-gita', 'Bhagavad Gita · English', 'Edwin Arnold (1885)'],
+    ]
+    const books = await Promise.all(titles.map(async ([id, title, author]) => {
+      const response = await fetch('/' + id + '.epub')
+      if (!response.ok) throw Error('No pudimos cargar la colección Yoga.')
+      const book = await parse(await response.blob(), id + '.epub', id)
+      const cover = await fetch('/' + id + '.svg')
+      if (!cover.ok) throw Error('No pudimos cargar las portadas de Yoga.')
+      return {...book, title, author, cover: await cover.blob(), groups: ['Yoga'], added: 1}
+    }))
+    const tx = d.transaction(['books', 'meta'], 'readwrite')
+    for (const book of books) {
+      if (!(await tx.objectStore('books').get(book.id))) await tx.objectStore('books').put(book)
+    }
+    await tx.objectStore('meta').put(true, 'yoga-v1')
+    await tx.done
+  }
   return all()
 }
