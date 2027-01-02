@@ -7,13 +7,13 @@ import {
   Plus,
   Maximize,
 } from 'lucide-react'
-import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import worker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import type { Props } from './Reader'
 import { themes } from './themes'
 
 async function load(file: Blob) {
-  const pdf = await import('pdfjs-dist')
+  const pdf = await import('pdfjs-dist/legacy/build/pdf.mjs')
   pdf.GlobalWorkerOptions.workerSrc = worker
   return pdf.getDocument({
     data: await file.arrayBuffer(),

@@ -20,4 +20,5 @@
 - Colección Yoga con dos EPUB históricos en inglés y portadas propias.
 - init migra yoga-v1 de manera atómica sin reemplazar libros existentes.
 - Compilación y npm test verificados con la colección Yoga.
-- Autobiografía de un yogui pendiente del archivo autorizado del usuario.
+- PDF de Yogananda recibido, muestra de 26 páginas. Importación privada pendiente.
+- PDF.js usa compilaciones legacy en lector y worker para Chrome sin Uint8Array.toHex.
